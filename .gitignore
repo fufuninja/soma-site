@@ -1,0 +1,4 @@
+screenshots/
+.playwright-mcp/
+.claude/
+*.log

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOMA — Robotics Training Data for Embodied AI</title>
+  <meta name="description" content="Instrument-grade teleoperation, motion capture, tactile and egocentric data — the raw material for the foundation models that will move the physical world.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='%232B3FD8' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%232B3FD8'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,0..100;1,9..144,100..900,0..100&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-loading>
+
+  <!-- ============ PERSISTENT HUD FRAME ============ -->
+  <div class="hud" aria-hidden="true">
+    <div class="hud__frame"></div>
+    <div class="hud__corner hud__corner--tl"></div>
+    <div class="hud__corner hud__corner--tr"></div>
+    <div class="hud__corner hud__corner--bl"></div>
+    <div class="hud__corner hud__corner--br"></div>
+    <div class="hud__readout mono">
+      <span id="hud-y">Y:000000</span>
+      <span id="hud-sec">SEC:00</span>
+      <span id="hud-theta">θ:000.0°</span>
+    </div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a class="nav__brand" href="#top">
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+      </span>
+      SOMA
+    </a>
+    <nav class="nav__links mono">
+      <a href="#streams">DATA</a>
+      <a href="#pipeline">METHOD</a>
+      <a href="#fidelity">FIDELITY</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+    <a class="nav__cta mono" href="#contact">SAMPLE BATCH →</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ 00 / HERO ============ -->
+    <section class="hero" id="hero" data-section="00">
+      <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero__hudlabel hero__hudlabel--tl mono" aria-hidden="true">CAPTURE FACILITY 01<br>37.7749° N / 122.4194° W</div>
+      <div class="hero__hudlabel hero__hudlabel--tr mono" aria-hidden="true">TELEMETRY<br><span id="hero-wrist">WRIST / X 412.07 Y 118.55</span></div>
+
+      <div class="hero__content">
+        <p class="hero__kicker mono reveal-line">ROBOTICS TRAINING DATA — CAPTURED TO TOLERANCE</p>
+        <h1 class="hero__title">
+          <span class="hero__line"><span>Data</span></span>
+          <span class="hero__line"><span>becomes <em>body.</em></span></span>
+        </h1>
+        <p class="hero__sub">Instrument-grade teleoperation, motion capture, tactile and egocentric
+        data for manipulation and mobile robotics — the raw material for the foundation
+        models that will move the physical&nbsp;world.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#contact"><span>Request a sample batch</span></a>
+          <a class="btn btn--ghost" href="#streams"><span>Read the data spec</span></a>
+        </div>
+      </div>
+
+      <div class="hero__scrollcue mono" aria-hidden="true">
+        <span>SCROLL TO SCRUB</span>
+        <span class="hero__scrollline"></span>
+      </div>
+    </section>
+
+    <!-- ============ 01 / THESIS ============ -->
+    <section class="thesis" id="thesis" data-section="01">
+      <div class="section-head">
+        <span class="section-head__index mono">01 / RAW SIGNAL</span>
+        <span class="section-head__rule"></span>
+        <span class="section-head__note mono">FIG. 01 — THE BOTTLENECK</span>
+      </div>
+
+      <p class="thesis__text" id="thesis-text">
+        Language models had the internet. Robots have almost
+        <em>nothing</em> — until someone builds the corpus of movement.
+        We are building it by hand, at a fidelity no scraper can&nbsp;fake.
+      </p>
+
+      <div class="thesis__stats">
+        <div class="stat">
+          <span class="stat__value"><span class="count" data-count="2.4" data-decimals="1">0</span>M</span>
+          <span class="stat__label mono">EPISODES CAPTURED</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value"><span class="count" data-count="500">0</span>&nbsp;Hz</span>
+          <span class="stat__label mono">PROPRIOCEPTION SAMPLING</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value"><span class="count" data-count="120">0</span>+</span>
+          <span class="stat__label mono">MANIPULATION SKILLS</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value"><span class="count" data-count="99.97" data-decimals="2">0</span>%</span>
+          <span class="stat__label mono">FRAME-SYNC ACCURACY</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 / SIGNATURE — THE ASSEMBLY ============ -->
+    <section class="assembly" id="assembly" data-section="02">
+      <div class="assembly__stage">
+        <canvas class="assembly__canvas" id="assembly-canvas"></canvas>
+
+        <div class="assembly__rail" aria-hidden="true">
+          <div class="assembly__phase mono" data-phase="0"><span class="assembly__tick"></span>01 RAW POINT CLOUD</div>
+          <div class="assembly__phase mono" data-phase="1"><span class="assembly__tick"></span>02 SKELETON SOLVE</div>
+          <div class="assembly__phase mono" data-phase="2"><span class="assembly__tick"></span>03 TRAJECTORY EXTRACTION</div>
+          <div class="assembly__phase mono" data-phase="3"><span class="assembly__tick"></span>04 EMBODIMENT</div>
+        </div>
+
+        <div class="assembly__caption mono" aria-hidden="true">
+          FIG. 02 — 1,600 SAMPLES, ONE DEMONSTRATION.<br>SCRUBBED AT SCROLL SPEED.
+        </div>
+
+        <div class="section-head assembly__head">
+          <span class="section-head__index mono">02 / SIGNAL TO BODY</span>
+          <span class="section-head__rule"></span>
+          <span class="section-head__note mono">WATCH NOISE LEARN TO BE A HAND</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 / FOUR STREAMS ============ -->
+    <section class="streams" id="streams" data-section="03">
+      <div class="section-head">
+        <span class="section-head__index mono">03 / SENSOR STREAMS</span>
+        <span class="section-head__rule"></span>
+        <span class="section-head__note mono">FOUR CHANNELS OF PHYSICAL TRUTH</span>
+      </div>
+
+      <h2 class="streams__title">Four streams of <em>physical truth.</em></h2>
+
+      <div class="streams__grid">
+
+        <article class="plate" data-plate="1">
+          <header class="plate__head mono">
+            <span>PLATE I</span><span>TELEOPERATION</span>
+          </header>
+          <div class="plate__fig">
+            <svg class="plate__svg" viewBox="0 0 280 200" fill="none" aria-hidden="true">
+              <g class="teleop-arm" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="60" cy="170" r="10" class="draw-path"/>
+                <line x1="60" y1="170" x2="120" y2="100" class="draw-path arm-link1"/>
+                <line x1="120" y1="100" x2="190" y2="80" class="draw-path arm-link2"/>
+                <circle cx="120" cy="100" r="5" class="draw-path"/>
+                <circle cx="190" cy="80" r="5" class="draw-path"/>
+                <path d="M190 80 L212 68 M190 80 L214 88" class="draw-path arm-gripper"/>
+              </g>
+              <path class="trajectory draw-path" d="M214 80 C 230 60, 240 110, 220 140 S 180 175, 150 168" stroke-dasharray="3 5" stroke-width="1.5"/>
+              <g class="mono-svg" fill="currentColor">
+                <text x="18" y="28">DEMO №4,213</text>
+                <text x="18" y="44">7-DOF / 30 FPS</text>
+              </g>
+            </svg>
+          </div>
+          <h3 class="plate__title">Teleoperation</h3>
+          <p class="plate__body">Expert operators piloting real hardware through full manipulation
+          episodes — reach, grasp, traverse, place — with synchronized action labels.</p>
+          <dl class="plate__spec mono">
+            <div><dt>RATE</dt><dd>30–60 FPS</dd></div>
+            <div><dt>DOF</dt><dd>6–22</dd></div>
+            <div><dt>FORMAT</dt><dd>RLDS / LeRobot</dd></div>
+          </dl>
+        </article>
+
+        <article class="plate" data-plate="2">
+          <header class="plate__head mono">
+            <span>PLATE II</span><span>MOTION CAPTURE</span>
+          </header>
+          <div class="plate__fig">
+            <svg class="plate__svg" viewBox="0 0 280 200" fill="none" aria-hidden="true">
+              <g class="mocap-bones" stroke="currentColor" stroke-width="1.5">
+                <line x1="140" y1="50" x2="140" y2="105" class="draw-path"/>
+                <line x1="140" y1="65" x2="103" y2="95" class="draw-path"/>
+                <line x1="103" y1="95" x2="85" y2="130" class="draw-path"/>
+                <line x1="140" y1="65" x2="177" y2="92" class="draw-path"/>
+                <line x1="177" y1="92" x2="205" y2="70" class="draw-path"/>
+                <line x1="140" y1="105" x2="118" y2="150" class="draw-path"/>
+                <line x1="118" y1="150" x2="112" y2="186" class="draw-path"/>
+                <line x1="140" y1="105" x2="163" y2="150" class="draw-path"/>
+                <line x1="163" y1="150" x2="172" y2="186" class="draw-path"/>
+              </g>
+              <g class="mocap-markers" fill="currentColor">
+                <circle cx="140" cy="42" r="4"/><circle cx="140" cy="65" r="3.5"/>
+                <circle cx="103" cy="95" r="3.5"/><circle cx="85" cy="130" r="3.5"/>
+                <circle cx="177" cy="92" r="3.5"/><circle cx="205" cy="70" r="4"/>
+                <circle cx="140" cy="105" r="3.5"/><circle cx="118" cy="150" r="3.5"/>
+                <circle cx="112" cy="186" r="3.5"/><circle cx="163" cy="150" r="3.5"/>
+                <circle cx="172" cy="186" r="3.5"/>
+              </g>
+              <g class="mono-svg" fill="currentColor">
+                <text x="18" y="28">39 MARKERS</text>
+                <text x="18" y="44">SOLVE: OK</text>
+              </g>
+            </svg>
+          </div>
+          <h3 class="plate__title">Motion capture</h3>
+          <p class="plate__body">Full-body human movement at optical precision — the kinematic
+          prior for humanoid locomotion and whole-body manipulation.</p>
+          <dl class="plate__spec mono">
+            <div><dt>RATE</dt><dd>240 Hz</dd></div>
+            <div><dt>RESIDUAL</dt><dd>&lt; 0.4 mm</dd></div>
+            <div><dt>FORMAT</dt><dd>BVH / SMPL-X</dd></div>
+          </dl>
+        </article>
+
+        <article class="plate" data-plate="3">
+          <header class="plate__head mono">
+            <span>PLATE III</span><span>TACTILE ARRAYS</span>
+          </header>
+          <div class="plate__fig">
+            <svg class="plate__svg tactile-grid" viewBox="0 0 280 200" fill="none" aria-hidden="true"></svg>
+          </div>
+          <h3 class="plate__title">Tactile arrays</h3>
+          <p class="plate__body">Per-taxel pressure fields from instrumented fingertips — the
+          contact-rich signal that vision alone can never recover.</p>
+          <dl class="plate__spec mono">
+            <div><dt>RATE</dt><dd>1 kHz</dd></div>
+            <div><dt>TAXELS</dt><dd>16 × 16</dd></div>
+            <div><dt>FORMAT</dt><dd>HDF5</dd></div>
+          </dl>
+        </article>
+
+        <article class="plate" data-plate="4">
+          <header class="plate__head mono">
+            <span>PLATE IV</span><span>EGOCENTRIC VIDEO</span>
+          </header>
+          <div class="plate__fig">
+            <svg class="plate__svg" viewBox="0 0 280 200" fill="none" aria-hidden="true">
+              <rect x="40" y="40" width="200" height="120" class="draw-path ego-frame" stroke="currentColor" stroke-width="2"/>
+              <g class="ego-cross" stroke="currentColor" stroke-width="1.5">
+                <line x1="140" y1="88" x2="140" y2="112"/>
+                <line x1="128" y1="100" x2="152" y2="100"/>
+              </g>
+              <rect x="56" y="54" width="54" height="34" class="draw-path" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+              <g class="mono-svg" fill="currentColor">
+                <text x="56" y="50">OBJ: MUG 0.97</text>
+                <text x="40" y="180">STREAM 04 — EGO-POV 4K/60</text>
+              </g>
+            </svg>
+          </div>
+          <h3 class="plate__title">Egocentric video</h3>
+          <p class="plate__body">Head-mounted 4K capture of skilled work from the operator's point
+          of view, annotated to the frame.</p>
+          <dl class="plate__spec mono">
+            <div><dt>RATE</dt><dd>4K / 60</dd></div>
+            <div><dt>GAZE</dt><dd>SYNCED</dd></div>
+            <div><dt>FORMAT</dt><dd>MP4 + COCO</dd></div>
+          </dl>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 04 / PIPELINE ============ -->
+    <section class="pipeline" id="pipeline" data-section="04">
+      <div class="pipeline__pin">
+        <div class="section-head pipeline__head">
+          <span class="section-head__index mono">04 / THE LINE</span>
+          <span class="section-head__rule"></span>
+          <span class="section-head__note mono">OPERATOR'S HANDS → YOUR TRAINING RUN, 72 H</span>
+        </div>
+
+        <div class="pipeline__rail" aria-hidden="true">
+          <span class="pipeline__railline"></span>
+          <span class="pipeline__dot" id="pipeline-dot-dom"></span>
+        </div>
+
+        <div class="pipeline__track" id="pipeline-track">
+          <article class="station">
+            <span class="station__num" aria-hidden="true">01</span>
+            <span class="station__marker" aria-hidden="true"></span>
+            <h3 class="station__title">Capture</h3>
+            <p class="station__body">Purpose-built rigs, calibrated daily. Every stream —
+            joints, force, video, gaze — locked to one clock.</p>
+            <span class="station__spec mono">DRIFT &lt; 1 MS / 24 H</span>
+          </article>
+          <article class="station">
+            <span class="station__num" aria-hidden="true">02</span>
+            <span class="station__marker" aria-hidden="true"></span>
+            <h3 class="station__title">Annotate</h3>
+            <p class="station__body">Skill segmentation, object poses, contact events and
+            language labels — written by trained annotators, not crowds.</p>
+            <span class="station__spec mono">3-PASS HUMAN LABELING</span>
+          </article>
+          <article class="station">
+            <span class="station__num" aria-hidden="true">03</span>
+            <span class="station__marker" aria-hidden="true"></span>
+            <h3 class="station__title">Validate</h3>
+            <p class="station__body">Replay every episode in simulation. Reject jitter, dropped
+            frames, impossible kinematics — before you ever see them.</p>
+            <span class="station__spec mono">REJECT RATE 11.3%</span>
+          </article>
+          <article class="station">
+            <span class="station__num" aria-hidden="true">04</span>
+            <span class="station__marker" aria-hidden="true"></span>
+            <h3 class="station__title">Deliver</h3>
+            <p class="station__body">Versioned, deduplicated, shuffled and sharded — drop-in
+            ready for your training framework of choice.</p>
+            <span class="station__spec mono">RLDS / LEROBOT / WEBDATASET</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 / FIDELITY ============ -->
+    <section class="fidelity" id="fidelity" data-section="05">
+      <div class="fidelity__pin">
+        <div class="section-head">
+          <span class="section-head__index mono">05 / THE MOAT</span>
+          <span class="section-head__rule"></span>
+          <span class="section-head__note mono">FIG. 03 — SIGNAL COMPARISON, WRIST X-AXIS</span>
+        </div>
+
+        <h2 class="fidelity__title">Fidelity is <em>the moat.</em></h2>
+
+        <div class="fidelity__compare" id="fidelity-compare">
+          <div class="fidelity__pane fidelity__pane--noisy">
+            <span class="fidelity__tag mono">COMMODITY DATA — 12 HZ, UNSYNCED</span>
+            <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+              <polyline id="trace-noisy" fill="none" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="fidelity__pane fidelity__pane--clean" id="fidelity-clean">
+            <span class="fidelity__tag mono">SOMA — 500 HZ, FRAME-LOCKED</span>
+            <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+              <polyline id="trace-clean" fill="none" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="fidelity__scanline" id="fidelity-scanline" aria-hidden="true">
+            <span class="mono">SCAN</span>
+          </div>
+        </div>
+
+        <p class="fidelity__note">Sub-millimeter residuals. 500&nbsp;Hz proprioception. Zero synthetic
+        filler. Your model only learns what the data actually&nbsp;contains.</p>
+      </div>
+    </section>
+
+    <!-- ============ 06 / SCALE ============ -->
+    <section class="scale" id="scale" data-section="06">
+      <div class="section-head">
+        <span class="section-head__index mono">06 / SCALE WITHOUT SLOP</span>
+        <span class="section-head__rule"></span>
+        <span class="section-head__note mono">A THOUSAND HANDS, ONE SPEC</span>
+      </div>
+
+      <div class="scale__wall">
+        <div class="scale__stat">
+          <span class="scale__value"><span class="count" data-count="2.4" data-decimals="1">0</span>M</span>
+          <span class="scale__label mono">EPISODES IN THE CORPUS</span>
+        </div>
+        <div class="scale__stat">
+          <span class="scale__value"><span class="count" data-count="31">0</span></span>
+          <span class="scale__label mono">ROBOT EMBODIMENTS</span>
+        </div>
+        <div class="scale__stat">
+          <span class="scale__value"><span class="count" data-count="40">0</span></span>
+          <span class="scale__label mono">CAPTURE ENVIRONMENTS</span>
+        </div>
+        <div class="scale__stat">
+          <span class="scale__value"><span class="count" data-count="140">0</span>K</span>
+          <span class="scale__label mono">OPERATOR HOURS / YEAR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- marquee sits between scale and CTA -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track mono" id="marquee-track">
+        <span>PICK-AND-PLACE</span><span>●</span><span>BIMANUAL FOLDING</span><span>●</span>
+        <span>TOOL USE</span><span>●</span><span>DOOR OPENING</span><span>●</span>
+        <span>CABLE ROUTING</span><span>●</span><span>POURING</span><span>●</span>
+        <span>ASSEMBLY</span><span>●</span><span>DEFORMABLE OBJECTS</span><span>●</span>
+        <span>HANDOVERS</span><span>●</span><span>KITTING</span><span>●</span>
+      </div>
+    </div>
+
+    <!-- ============ 07 / CTA ============ -->
+    <section class="cta" id="contact" data-section="07">
+      <p class="cta__kicker mono">07 / REQUISITION</p>
+      <h2 class="cta__title">
+        <span class="cta__line"><span>Give your model</span></span>
+        <span class="cta__line"><span>a <em>body.</em></span></span>
+      </h2>
+      <p class="cta__sub">Sample batches ship in 72 hours. Spec a custom capture program,
+      or pull from the corpus today.</p>
+      <div class="cta__actions">
+        <a class="btn btn--primary btn--lg" href="mailto:data@soma.dev"><span>Request a sample batch</span></a>
+        <a class="btn btn--ghost btn--lg" href="mailto:data@soma.dev?subject=Data%20spec"><span>Talk to an engineer</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER / TITLE BLOCK ============ -->
+  <footer class="footer">
+    <div class="footer__block mono">
+      <div class="footer__cell"><span>DRAWN BY</span><strong>HUMAN OPERATORS</strong></div>
+      <div class="footer__cell"><span>CHECKED BY</span><strong>HUMAN OPERATORS</strong></div>
+      <div class="footer__cell"><span>SCALE</span><strong>1:1</strong></div>
+      <div class="footer__cell"><span>REV</span><strong>A</strong></div>
+      <div class="footer__cell"><span>SHEET</span><strong>1 OF 1</strong></div>
+      <div class="footer__cell"><span>DATE</span><strong id="footer-date">2026-06-12</strong></div>
+    </div>
+    <div class="footer__main">
+      <span class="footer__wordmark">SOMA</span>
+      <div class="footer__cols mono">
+        <div>
+          <a href="#streams">DATA</a>
+          <a href="#pipeline">METHOD</a>
+          <a href="#fidelity">FIDELITY</a>
+        </div>
+        <div>
+          <a href="mailto:data@soma.dev">DATA@SOMA.DEV</a>
+          <a href="#top">BACK TO TOP ↑</a>
+        </div>
+      </div>
+    </div>
+    <p class="footer__sign mono">CAPTURED BY HUMANS. LEARNED BY MACHINES. — THIS PAGE IS ITSELF A DEMONSTRATION. YOU JUST SCRUBBED IT.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/assembly.js"></script>
+  <script src="js/main.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/hero3d.js"></script>
+</body>
+</html>
