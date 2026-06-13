@@ -888,6 +888,7 @@ section[id], main[id] { scroll-margin-top: 160px; }
   .assembly__head .section-head__note { display: none; }
   .hero__hudlabel { display: none; }
   .hud__readout { display: none; }
+  .hero__scrollcue { display: none; }
   .footer__block { grid-template-columns: repeat(3, 1fr); }
   .footer__cell:nth-child(4) { border-left: none; }
   .footer__cell { border-top: 1px solid color-mix(in srgb, var(--bone) 22%, transparent); }
